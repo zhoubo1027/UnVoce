@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b1210;
+  --ink-soft: #15201c;
+  --panel: #18241f;
+  --mist: #d7e0db;
+  --mist-dim: #9aada3;
+  --spruce: #3d6b58;
+  --spruce-bright: #5f9a7e;
+  --amber-string: #c9a35a;
+  --amber-glow: #e0c07a;
+  --line: rgba(215, 224, 219, 0.12);
+  --line-strong: rgba(215, 224, 219, 0.22);
+  --background: var(--ink);
+  --foreground: var(--mist);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-panel: var(--panel);
+  --color-mist: var(--mist);
+  --color-mist-dim: var(--mist-dim);
+  --color-spruce: var(--spruce);
+  --color-spruce-bright: var(--spruce-bright);
+  --color-amber-string: var(--amber-string);
+  --color-amber-glow: var(--amber-glow);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  min-height: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--spruce-bright) 45%, transparent);
+  color: white;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.atmosphere {
+  background:
+    radial-gradient(ellipse 90% 60% at 70% 10%, rgba(61, 107, 88, 0.28), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 15% 80%, rgba(201, 163, 90, 0.12), transparent 50%),
+    linear-gradient(165deg, #0b1210 0%, #101a16 45%, #0d1411 100%);
+}
+
+.string-field {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 48px,
+      rgba(201, 163, 90, 0.05) 48px,
+      rgba(201, 163, 90, 0.05) 49px
+    );
+}
+
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fade-up-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.fade-up-delay-2 {
+  animation-delay: 0.24s;
+}
+
+.fade-up-delay-3 {
+  animation-delay: 0.36s;
+}
+
+.drift {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.pulse-line {
+  animation: pulse-line 3.6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .drift,
+  .pulse-line {
+    animation: none;
+  }
+}
