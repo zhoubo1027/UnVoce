@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Figtree, Fraunces } from "next/font/google";
 import { HeaderFrame } from "@/components/HeaderFrame";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteHeaderFallback } from "@/components/SiteHeader";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${figtree.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="atmosphere flex min-h-full flex-col font-sans text-mist">
-        <Suspense fallback={<SiteHeader user={null} />}>
+        <Suspense fallback={<SiteHeaderFallback />}>
           <HeaderFrame />
         </Suspense>
         <main className="flex-1">{children}</main>

@@ -15,8 +15,22 @@ const links = [
   { href: "/support", label: "Support us" },
 ];
 
+export function SiteHeaderFallback() {
+  return <HeaderBar pathname="" user={null} />;
+}
+
 export function SiteHeader({ user }: { user: PublicAccount | null }) {
   const pathname = usePathname();
+  return <HeaderBar pathname={pathname} user={user} />;
+}
+
+function HeaderBar({
+  pathname,
+  user,
+}: {
+  pathname: string;
+  user: PublicAccount | null;
+}) {
   const [open, setOpen] = useState(false);
   const accountHref = user ? "/account" : "/join";
   const accountActive =

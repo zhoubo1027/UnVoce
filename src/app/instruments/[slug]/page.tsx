@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PostFeed } from "@/components/PostFeed";
 import { getInstrument, instruments } from "@/data/instruments";
 import type { InstrumentId } from "@/data/types";
@@ -23,7 +24,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function InstrumentPage({ params }: Props) {
+export default function InstrumentPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <p className="mx-auto max-w-6xl px-5 py-14 text-mist-dim md:px-8 md:py-20">Loading…</p>
+      }
+    >
+      <InstrumentContent params={params} />
+    </Suspense>
+  );
+}
+
+async function InstrumentContent({ params }: Props) {
   const { slug } = await params;
   const instrument = getInstrument(slug);
   if (!instrument) notFound();

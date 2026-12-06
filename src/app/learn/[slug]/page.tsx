@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { LevelCourse } from "@/components/LevelCourse";
 import { getLevel, levels } from "@/data/journey";
 
@@ -22,7 +23,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function LevelPage({ params }: Props) {
+export default function LevelPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <p className="mx-auto max-w-6xl px-5 py-14 text-mist-dim md:px-8 md:py-20">Loading…</p>
+      }
+    >
+      <LevelContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LevelContent({ params }: Props) {
   const { slug } = await params;
   const level = getLevel(slug);
   if (!level) notFound();
