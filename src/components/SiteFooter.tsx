@@ -42,6 +42,9 @@ export function SiteFooter() {
               <Editable id={link.id} text={link.label} />
             </Link>
           ))}
+          <a href="https://imslp.org" target="_blank" rel="noopener noreferrer" className="hover:text-mist">
+            <Editable id="nav.imslp" text="IMSLP (free sheet music)" />
+          </a>
           <button
             type="button"
             className="hover:text-mist"

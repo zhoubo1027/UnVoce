@@ -322,6 +322,9 @@
     "join.lede": "Your name is how other players will know a note came from you.",
     "level.open-strings.skill": ".",
     "level.open-strings.l1.heading": "String Instruments",
-    "course.cello.tagline": "Basic Introduction to the Cello"
+    "course.cello.tagline": "Basic Introduction to the Cello",
+    "solos.violin.intro": "Pieces to learn, ordered from Grade 1 to Grade 5. Each one links to its free sheet music on IMSLP. Grades are a rough guide, so check with your teacher for the right level. Suzuki Books are recomended for beginners.",
+    "solo.cello.popper.title": "Gavotte No. 2",
+    "solo.cello.romberg-1.title": "Cello Concerto No. 1"
   }
 }

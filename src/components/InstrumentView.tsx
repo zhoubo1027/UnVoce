@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { EditableText } from "@/components/EditableText";
-import { PostFeed } from "@/components/PostFeed";
+import { InstrumentSolos } from "@/components/InstrumentSolos";
 import { useSiteContent } from "@/components/SiteContentProvider";
 import { courses } from "@/data/courses";
 import { getInstrument } from "@/data/instruments";
@@ -72,7 +72,7 @@ export function InstrumentView({ slug }: { slug: string }) {
         ))}
       </div>
 
-      <PostFeed instrument={instrument.id as InstrumentId} />
+      <InstrumentSolos instrument={instrument.id as InstrumentId} name={instrument.name} />
     </div>
   );
 }
