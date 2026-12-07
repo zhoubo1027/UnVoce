@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
+import { Editable } from "@/components/Editable";
 import { readSessionAccount } from "@/lib/auth";
 
 export const metadata: Metadata = {
@@ -49,8 +50,8 @@ function AccountShell({
   return (
     <div className="mx-auto max-w-xl px-5 py-14 md:px-8 md:py-20">
       <div className="mb-10">
-        <h1 className="font-display text-5xl text-mist md:text-6xl">{title}</h1>
-        {lede ? <p className="mt-4 text-mist-dim">{lede}</p> : null}
+        <Editable as="h1" id="join.title" className="font-display text-5xl text-mist md:text-6xl" text={title} />
+        {lede ? <Editable as="p" multiline id="join.lede" className="mt-4 text-mist-dim" text={lede} /> : null}
       </div>
       {children}
     </div>

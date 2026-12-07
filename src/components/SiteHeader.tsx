@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Editable } from "@/components/Editable";
 import { Logo } from "@/components/Logo";
 import type { PublicAccount } from "@/data/types";
 
 const links = [
-  { href: "/browse", label: "Browse" },
-  { href: "/instruments", label: "Instruments" },
-  { href: "/news", label: "News" },
-  { href: "/learn", label: "Learn" },
-  { href: "/share", label: "Share" },
-  { href: "/support", label: "Support us" },
+  { href: "/browse", id: "nav.browse", label: "Browse" },
+  { href: "/instruments", id: "nav.instruments", label: "Instruments" },
+  { href: "/news", id: "nav.news", label: "News" },
+  { href: "/learn", id: "nav.learn", label: "Learn" },
+  { href: "/listen", id: "nav.listen", label: "Listen" },
+  { href: "/opportunities", id: "nav.opportunities", label: "Opportunities" },
+  { href: "/about", id: "nav.about", label: "About us" },
 ];
 
 export function SiteHeaderFallback() {
@@ -43,7 +45,7 @@ function HeaderBar({
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {links.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -54,15 +56,15 @@ function HeaderBar({
                   active ? "text-amber-glow" : "text-mist-dim hover:text-mist"
                 }`}
               >
-                {link.label}
+                <Editable id={link.id} text={link.label} />
               </Link>
             );
           })}
           <Link
-            href="/share"
+            href="/contribute"
             className="ml-2 whitespace-nowrap bg-spruce px-4 py-2 text-sm font-medium text-mist transition-colors hover:bg-spruce-bright"
           >
-            Contribute
+            <Editable id="nav.contribute" text="Contribute" />
           </Link>
           {user ? (
             <Link
@@ -78,14 +80,14 @@ function HeaderBar({
               href="/join"
               className="ml-2 whitespace-nowrap bg-spruce px-4 py-2 text-sm font-medium text-mist transition-colors hover:bg-spruce-bright"
             >
-              Create account
+              <Editable id="nav.join" text="Create account" />
             </Link>
           )}
         </nav>
 
         <button
           type="button"
-          className="inline-flex items-center justify-center border border-line-strong px-3 py-2 text-sm text-mist lg:hidden"
+          className="inline-flex items-center justify-center border border-line-strong px-3 py-2 text-sm text-mist xl:hidden"
           aria-expanded={open}
           aria-label="Toggle menu"
           onClick={() => setOpen((value) => !value)}
@@ -95,7 +97,7 @@ function HeaderBar({
       </div>
 
       {open ? (
-        <div className="border-t border-line px-5 py-4 lg:hidden">
+        <div className="border-t border-line px-5 py-4 xl:hidden">
           <nav className="flex flex-col gap-1">
             {links.map((link) => (
               <Link
@@ -104,15 +106,15 @@ function HeaderBar({
                 className="py-2 text-mist-dim hover:text-mist"
                 onClick={() => setOpen(false)}
               >
-                {link.label}
+                <Editable id={link.id} text={link.label} />
               </Link>
             ))}
             <Link
-              href="/share"
+              href="/contribute"
               className="mt-3 inline-flex w-fit bg-spruce px-4 py-2 text-sm font-medium text-mist transition-colors hover:bg-spruce-bright"
               onClick={() => setOpen(false)}
             >
-              Contribute
+              <Editable id="nav.contribute" text="Contribute" />
             </Link>
             {user ? (
               <Link
@@ -128,7 +130,7 @@ function HeaderBar({
                 className="mt-2 inline-flex w-fit bg-spruce px-4 py-2 text-sm font-medium text-mist transition-colors hover:bg-spruce-bright"
                 onClick={() => setOpen(false)}
               >
-                Create account
+                <Editable id="nav.join" text="Create account" />
               </Link>
             )}
           </nav>

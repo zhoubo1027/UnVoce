@@ -1,5 +1,6 @@
 "use client";
 
+import { Editable } from "@/components/Editable";
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { donate, type DonationState } from "@/app/support/actions";
@@ -49,7 +50,7 @@ export function DonationForm({
   return (
     <form action={formAction} className="space-y-6">
       <fieldset>
-        <legend className="mb-3 text-xs uppercase tracking-[0.18em] text-mist-dim">Amount</legend>
+        <Editable as="legend" id="donate.amount" className="mb-3 text-xs uppercase tracking-[0.18em] text-mist-dim" text="Amount" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {presets.map((preset) => (
             <label
@@ -83,9 +84,7 @@ export function DonationForm({
 
       {choice === "other" ? (
         <label className="block">
-          <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-            Other amount
-          </span>
+          <Editable id="donate.other-amount" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Other amount" />
           <input
             type="number"
             inputMode="numeric"
@@ -105,7 +104,7 @@ export function DonationForm({
 
       <div className="grid gap-6 md:grid-cols-2">
         <label className="block">
-          <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">Name</span>
+          <Editable id="donate.name" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Name" />
           <input
             name="name"
             type="text"
@@ -119,7 +118,7 @@ export function DonationForm({
           />
         </label>
         <label className="block">
-          <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">Email</span>
+          <Editable id="donate.email" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Email" />
           <input
             name="email"
             type="email"
@@ -133,9 +132,7 @@ export function DonationForm({
       </div>
 
       <label className="block">
-        <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-          A note, if you want one
-        </span>
+        <Editable id="donate.a-note-if-you-want-one" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="A note, if you want one" />
         <textarea
           name="note"
           rows={4}

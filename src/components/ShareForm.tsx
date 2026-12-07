@@ -1,8 +1,9 @@
 "use client";
 
+import { Editable } from "@/components/Editable";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { instruments } from "@/data/instruments";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import type { CommunityPost, InstrumentId, PostCategory } from "@/data/types";
 import { saveLocalPost } from "@/lib/storage";
 
@@ -21,6 +22,7 @@ export function ShareForm({
   instrument: InstrumentId | "";
 }) {
   const router = useRouter();
+  const { site } = useSiteContent();
   const [status, setStatus] = useState<"idle" | "saved">("idle");
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -52,22 +54,18 @@ export function ShareForm({
     <form onSubmit={onSubmit} className="space-y-6">
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-            Posting as
-          </span>
+          <Editable id="shareform.posting-as" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Posting as" />
           <p className="border border-line-strong bg-ink px-4 py-3 text-mist">{author}</p>
         </div>
         <label className="block">
-          <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-            Instrument
-          </span>
+          <Editable id="shareform.instrument" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Instrument" />
           <select
             name="instrument"
             required
             defaultValue={preferredInstrument || "violin"}
             className="w-full border border-line-strong bg-ink px-4 py-3 text-mist outline-none transition-colors focus:border-spruce-bright"
           >
-            {instruments.map((instrument) => (
+            {site.instruments.map((instrument) => (
               <option key={instrument.id} value={instrument.id}>
                 {instrument.name}
               </option>
@@ -77,7 +75,7 @@ export function ShareForm({
       </div>
 
       <fieldset>
-        <legend className="mb-3 text-xs uppercase tracking-[0.18em] text-mist-dim">Category</legend>
+        <Editable as="legend" id="shareform.category" className="mb-3 text-xs uppercase tracking-[0.18em] text-mist-dim" text="Category" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {categories.map((category, index) => (
             <label
@@ -98,7 +96,7 @@ export function ShareForm({
       </fieldset>
 
       <label className="block">
-        <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">Title</span>
+        <Editable id="shareform.title" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Title" />
         <input
           name="title"
           type="text"
@@ -109,9 +107,7 @@ export function ShareForm({
       </label>
 
       <label className="block">
-        <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-          Your note
-        </span>
+        <Editable id="shareform.your-note" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Your note" />
         <textarea
           name="body"
           required
@@ -131,9 +127,12 @@ export function ShareForm({
         {status === "saved" ? (
           <p className="text-sm text-spruce-bright">Saved locally — opening your post…</p>
         ) : (
-          <p className="text-sm text-mist-dim">
-            Contributions stay in this browser for now so everyone can try the flow.
-          </p>
+          <Editable
+            as="p"
+            id="shareform.hint"
+            className="text-sm text-mist-dim"
+            text="Contributions stay in this browser for now so everyone can try the flow."
+          />
         )}
       </div>
     </form>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { PostCard } from "@/components/PostCard";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import type { CommunityPost, InstrumentId, PostCategory } from "@/data/types";
 import { getAllPosts, loadLocalPosts } from "@/lib/storage";
 
@@ -12,19 +13,25 @@ type Props = {
 };
 
 export function PostFeed({ instrument, category, limit }: Props) {
+  const { site } = useSiteContent();
   const [local, setLocal] = useState<CommunityPost[]>([]);
 
   useEffect(() => {
-    setLocal(loadLocalPosts());
+    function refresh() {
+      setLocal(loadLocalPosts());
+    }
+    refresh();
+    window.addEventListener("unvoce-local-posts", refresh);
+    return () => window.removeEventListener("unvoce-local-posts", refresh);
   }, []);
 
   const posts = useMemo(() => {
-    let list = getAllPosts(local);
+    let list = getAllPosts(local, site.posts);
     if (instrument) list = list.filter((post) => post.instrument === instrument);
     if (category) list = list.filter((post) => post.category === category);
     if (limit) list = list.slice(0, limit);
     return list;
-  }, [local, instrument, category, limit]);
+  }, [local, site.posts, instrument, category, limit]);
 
   if (posts.length === 0) {
     return (

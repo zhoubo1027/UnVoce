@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Figtree, Fraunces } from "next/font/google";
 import { HeaderFrame } from "@/components/HeaderFrame";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeaderFallback } from "@/components/SiteHeader";
 import "./globals.css";
@@ -33,11 +34,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${figtree.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="atmosphere flex min-h-full flex-col font-sans text-mist">
-        <Suspense fallback={<SiteHeaderFallback />}>
-          <HeaderFrame />
-        </Suspense>
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <SiteContentProvider>
+          <Suspense fallback={<SiteHeaderFallback />}>
+            <HeaderFrame />
+          </Suspense>
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </SiteContentProvider>
       </body>
     </html>
   );

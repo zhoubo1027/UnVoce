@@ -1,5 +1,6 @@
 "use client";
 
+import { Editable } from "@/components/Editable";
 import { useActionState } from "react";
 import Link from "next/link";
 import { signIn, signUp, type AuthFormState } from "@/app/account/actions";
@@ -27,7 +28,7 @@ export function AuthForm({
 
       {mode === "signup" ? (
         <label className="block">
-          <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">Name</span>
+          <Editable id="auth.name" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Name" />
           <input
             name="name"
             type="text"
@@ -42,7 +43,7 @@ export function AuthForm({
       ) : null}
 
       <label className="block">
-        <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">Email</span>
+        <Editable id="auth.email" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Email" />
         <input
           name="email"
           type="email"
@@ -54,7 +55,7 @@ export function AuthForm({
       </label>
 
       <label className="block">
-        <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">Password</span>
+        <Editable id="auth.password" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Password" />
         <input
           name="password"
           type="password"
@@ -70,9 +71,7 @@ export function AuthForm({
       {mode === "signup" ? (
         <>
           <label className="block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-              Confirm password
-            </span>
+            <Editable id="auth.confirm-password" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Confirm password" />
             <input
               name="confirm"
               type="password"
@@ -85,9 +84,7 @@ export function AuthForm({
             />
           </label>
           <label className="block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim">
-              Main instrument
-            </span>
+            <Editable id="auth.main-instrument" className="mb-2 block text-xs uppercase tracking-[0.18em] text-mist-dim" text="Main instrument" />
             <select name="instrument" defaultValue="" className={fieldClass}>
               <option value="">Choose later</option>
               {instruments.map((instrument) => (
@@ -116,11 +113,11 @@ export function AuthForm({
         </button>
         {mode === "signup" ? (
           <Link href={`/signin${nextQuery}`} className="text-sm text-spruce-bright hover:text-amber-glow">
-            Already have an account? Sign in
+            <Editable id="auth.have-account" text="Already have an account? Sign in" />
           </Link>
         ) : (
           <Link href={`/join${nextQuery}`} className="text-sm text-spruce-bright hover:text-amber-glow">
-            New here? Create an account
+            <Editable id="auth.new-here" text="New here? Create an account" />
           </Link>
         )}
       </div>

@@ -1,10 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { EditableText } from "@/components/EditableText";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { categoryLabels } from "@/data/posts";
-import { getInstrument } from "@/data/instruments";
 import type { CommunityPost } from "@/data/types";
 
 export function PostCard({ post }: { post: CommunityPost }) {
-  const instrument = getInstrument(post.instrument);
+  const { site, canEdit, updatePost } = useSiteContent();
+  const instrument = site.instruments.find((item) => item.id === post.instrument);
 
   return (
     <article className="group border-b border-line py-6 first:pt-0 last:border-b-0">
@@ -24,13 +28,27 @@ export function PostCard({ post }: { post: CommunityPost }) {
         </time>
       </div>
       <h3 className="font-display text-2xl leading-snug text-mist transition-colors group-hover:text-amber-glow md:text-[1.7rem]">
-        <Link href={`/posts/${post.id}`}>{post.title}</Link>
+        {canEdit ? (
+          <EditableText
+            value={post.title}
+            onSave={(title) => updatePost(post.id, { title })}
+          />
+        ) : (
+          <Link href={`/posts/${post.id}`}>{post.title}</Link>
+        )}
       </h3>
-      <p className="mt-3 max-w-3xl text-[0.95rem] leading-relaxed text-mist-dim line-clamp-3">
-        {post.body}
-      </p>
+      <EditableText
+        as="p"
+        multiline
+        className="mt-3 max-w-3xl text-[0.95rem] leading-relaxed text-mist-dim line-clamp-3"
+        value={post.body}
+        onSave={(body) => updatePost(post.id, { body })}
+      />
       <div className="mt-4 flex items-center justify-between gap-4 text-sm text-mist-dim">
-        <span>by {post.author}</span>
+        <span>
+          by{" "}
+          <EditableText value={post.author} onSave={(author) => updatePost(post.id, { author })} />
+        </span>
         <span>{post.likes} appreciations</span>
       </div>
     </article>

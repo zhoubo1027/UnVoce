@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
+import { Editable } from "@/components/Editable";
 import { readSessionAccount } from "@/lib/auth";
 
 export const metadata: Metadata = {
@@ -29,8 +30,8 @@ async function SignInContent({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-xl px-5 py-14 md:px-8 md:py-20">
       <div className="mb-10">
-        <h1 className="font-display text-5xl text-mist md:text-6xl">Sign in</h1>
-        <p className="mt-4 text-mist-dim">Welcome back. Use the email and password from your account.</p>
+        <Editable as="h1" id="signin.title" className="font-display text-5xl text-mist md:text-6xl" text="Sign in" />
+        <Editable as="p" multiline id="signin.body" className="mt-4 text-mist-dim" text="Welcome back. Use the email and password from your account." />
       </div>
       <AuthForm mode="signin" nextPath={params.next} />
     </div>

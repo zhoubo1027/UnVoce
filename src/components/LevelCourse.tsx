@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Editable } from "@/components/Editable";
+import { LessonVideo } from "@/components/LessonVideo";
+import { useSiteContent } from "@/components/SiteContentProvider";
 import { PASS_PERCENT, levelIndex, levels, type JourneyLevel } from "@/data/journey";
 import { bestScore, isPassed, isUnlocked } from "@/lib/journey-progress";
 import { useJourneyProgress } from "@/components/useJourneyProgress";
 
 export function LevelCourse({ level }: { level: JourneyLevel }) {
   const { progress, record } = useJourneyProgress();
+  const { t } = useSiteContent();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [showTest, setShowTest] = useState(false);
   const [error, setError] = useState("");
@@ -31,7 +35,7 @@ export function LevelCourse({ level }: { level: JourneyLevel }) {
       <div className="max-w-2xl border border-line-strong px-6 py-8">
         <p className="text-mist">This level is still locked.</p>
         <p className="mt-3 text-mist-dim">
-          Score {PASS_PERCENT}% on {previous?.title} to open it.
+          Score {PASS_PERCENT}% on {previous ? t(`level.${previous.slug}.title`, previous.title) : ""} to open it.
         </p>
         <Link href="/learn" className="mt-6 inline-block text-sm text-spruce-bright hover:text-amber-glow">
           Back to the journey
@@ -70,14 +74,15 @@ export function LevelCourse({ level }: { level: JourneyLevel }) {
         Level {index + 1} of {levels.length}
         {alreadyPassed ? ` · best ${bestScore(progress, level.slug)}%` : ""}
       </p>
-      <h1 className="mt-3 font-display text-5xl text-mist md:text-6xl">{level.title}</h1>
-      <p className="mt-4 text-lg text-mist-dim">{level.skill}</p>
+      <Editable as="h1" id={`level.${level.slug}.title`} className="mt-3 font-display text-5xl text-mist md:text-6xl" text={level.title} />
+      <Editable as="p" multiline id={`level.${level.slug}.skill`} className="mt-4 text-lg text-mist-dim" text={level.skill} />
 
       <div className="mt-10 space-y-8">
-        {level.lessons.map((lesson) => (
+        {level.lessons.map((lesson, lessonIndex) => (
           <article key={lesson.heading}>
-            <h2 className="font-display text-3xl text-mist">{lesson.heading}</h2>
-            <p className="mt-3 leading-relaxed text-mist-dim">{lesson.body}</p>
+            <Editable as="h2" id={`level.${level.slug}.l${lessonIndex}.heading`} className="font-display text-3xl text-mist" text={lesson.heading} />
+            <Editable as="p" multiline id={`level.${level.slug}.l${lessonIndex}.body`} className="mt-3 leading-relaxed text-mist-dim" text={lesson.body} />
+            <LessonVideo id={`level.${level.slug}.l${lessonIndex}.video`} title={t(`level.${level.slug}.l${lessonIndex}.heading`, lesson.heading)} />
           </article>
         ))}
       </div>
@@ -92,7 +97,7 @@ export function LevelCourse({ level }: { level: JourneyLevel }) {
         </button>
       ) : (
         <section className="mt-12 border-t border-line pt-10">
-          <h2 className="font-display text-4xl text-mist">The test</h2>
+          <Editable as="h2" id="level.test" className="font-display text-4xl text-mist" text="The test" />
           <p className="mt-3 text-mist-dim">
             Answer all {level.questions.length} questions. You need {PASS_PERCENT}% — {needed} of{" "}
             {level.questions.length} — to continue.
@@ -104,7 +109,8 @@ export function LevelCourse({ level }: { level: JourneyLevel }) {
               return (
                 <fieldset key={question.prompt}>
                   <legend className="mb-3 text-mist">
-                    {questionIndex + 1}. {question.prompt}
+                    {questionIndex + 1}.{" "}
+                    <Editable id={`level.${level.slug}.q${questionIndex}.prompt`} text={question.prompt} />
                   </legend>
                   <div className="space-y-2">
                     {question.choices.map((choice, choiceIndex) => {
@@ -134,7 +140,7 @@ export function LevelCourse({ level }: { level: JourneyLevel }) {
                             className="mt-1 accent-spruce-bright"
                           />
                           <span>
-                            {choice}
+                            <Editable id={`level.${level.slug}.q${questionIndex}.c${choiceIndex}`} text={choice} />
                             {revealed && isAnswer ? " · correct" : ""}
                             {revealed && selected && !isAnswer ? " · your answer" : ""}
                           </span>
@@ -171,7 +177,7 @@ export function LevelCourse({ level }: { level: JourneyLevel }) {
                     href={`/learn/${next.slug}`}
                     className="bg-spruce px-5 py-3 text-sm font-medium text-mist transition-colors hover:bg-spruce-bright"
                   >
-                    Continue to {next.title}
+                    Continue to {t(`level.${next.slug}.title`, next.title)}
                   </Link>
                 ) : null}
                 {result.passed && !next ? (

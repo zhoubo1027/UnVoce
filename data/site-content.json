@@ -1,0 +1,327 @@
+{
+  "home": {
+    "heroTitle": "One voice for every string.",
+    "heroBody": "Share technique, repertoire, tips, and advice across the strings, the piano, and the voice—and stay current with music news as it unfolds.",
+    "instrumentsHeading": "Eight instruments, one room",
+    "instrumentsBody": "Violin, viola, cello, double bass, guitar, harp, piano, and voice—each with its own craft, all welcome here.",
+    "journeyHeading": "The Journey",
+    "journeyBody": "This is the best way to get started on your instrument.",
+    "journeyStep1": "01 · Open strings",
+    "journeyStep2": "02 · Clefs and the staff",
+    "journeyStep3": "03 · Pulse and rhythm",
+    "journeyStep4": "04 · Tone, then the left hand, scales, and expression",
+    "feedHeading": "From the People",
+    "feedBody": "Recent technique, repertoire, tips, and advice.",
+    "newsHeading": "In the news",
+    "newsBody": "What's happening in the music world.",
+    "supportHeading": "Support us",
+    "supportBody": "Donate to keep UnVoce open for every string desk. Pick an amount, or choose your own on the donation page.",
+    "closingHeading": "Leave something for the next stand partner",
+    "closingBody": "A practice breakthrough, a repertoire path, a quiet piece of advice—UnVoce is built for players who teach each other.",
+    "newsPageHeading": "Music news",
+    "newsPageBody": "Orchestras, education, premières, gear, and industry movement—kept in one place for players who want the wider picture.",
+    "footerBlurb": "One shared voice for string players, pianists, and singers—technique, repertoire, tips, and the news that shapes our stages."
+  },
+  "about": {
+    "heading": "About us",
+    "intro": "UnVoce is made by players, for players. Say a few words here about who you are and why you built this place.",
+    "members": [
+      {
+        "id": "member-1",
+        "name": "Andrew Zhou",
+        "role": "Founder & CEO",
+        "bio": "Write a few sentences about yourself here: what you play, how long you have played, and what you hope UnVoce does for other musicians.",
+        "photo": ""
+      },
+      {
+        "id": "member-2",
+        "name": "Dhruv Hari Prasad",
+        "role": "Co-Founder & Chief Piano Officer",
+        "bio": "Write a few sentences about this person here.",
+        "photo": ""
+      },
+      {
+        "id": "member-3",
+        "name": "Eugene Jang",
+        "role": "Co-Founder &",
+        "bio": "Write a few sentences about this person here.",
+        "photo": ""
+      },
+      {
+        "id": "member-4",
+        "name": "Zori George",
+        "role": "Co-Founder &",
+        "bio": "Write a few sentences about this person here.",
+        "photo": ""
+      },
+      {
+        "id": "member-5",
+        "name": "Audrey Paris Le",
+        "role": "Co-Founder",
+        "bio": "Write a few sentences about this person here.",
+        "photo": ""
+      },
+      {
+        "id": "member-zydlq0bg",
+        "name": "Ajay Prakash",
+        "role": "Co-Founder",
+        "bio": "Write a few sentences about this person here.",
+        "photo": ""
+      }
+    ]
+  },
+  "instruments": [
+    {
+      "id": "violin",
+      "name": "Violin",
+      "short": "Vn",
+      "blurb": ".",
+      "range": "G3–A7"
+    },
+    {
+      "id": "viola",
+      "name": "Viola",
+      "short": "Va",
+      "blurb": ".",
+      "range": "C3–E6"
+    },
+    {
+      "id": "cello",
+      "name": "Cello",
+      "short": "Vc",
+      "blurb": ".",
+      "range": "C2–A5"
+    },
+    {
+      "id": "bass",
+      "name": "Double Bass",
+      "short": "Cb",
+      "blurb": ".",
+      "range": "E1–G4"
+    },
+    {
+      "id": "guitar",
+      "name": "Guitar",
+      "short": "Gtr",
+      "blurb": ".",
+      "range": "E2–E5"
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "short": "Hp",
+      "blurb": ".",
+      "range": "C♭1–G♯7"
+    },
+    {
+      "id": "piano",
+      "name": "Piano",
+      "short": "Pno",
+      "blurb": ".",
+      "range": "A0–C8"
+    },
+    {
+      "id": "voice",
+      "name": "Voice",
+      "short": "Vce",
+      "blurb": ".",
+      "range": "E2–C6"
+    }
+  ],
+  "news": [
+    {
+      "id": "n1",
+      "headline": "Berlin Philharmonic announces new principal cello for 2026–27",
+      "summary": "The orchestra named a new principal after an international audition round, with the appointment beginning at the start of the next season.",
+      "source": "Orchestra Wire",
+      "publishedAt": "2026-03-20",
+      "tag": "Orchestras"
+    },
+    {
+      "id": "n2",
+      "headline": "Contemporary string quartet festival expands to six North American cities",
+      "summary": "The touring series will pair living composers with young ensembles for residencies focused on workshopping new works in public.",
+      "source": "Chamber Review",
+      "publishedAt": "2026-03-17",
+      "tag": "Festivals"
+    },
+    {
+      "id": "n3",
+      "headline": "Major conservatory revises audition repertoire lists for strings",
+      "summary": "Updated lists emphasize broader stylistic range, including more 20th- and 21st-century required options alongside core Classical works.",
+      "source": "Conservatory Digest",
+      "publishedAt": "2026-03-14",
+      "tag": "Education"
+    },
+    {
+      "id": "n4",
+      "headline": "Luthiers report rising demand for student-level carbon fiber bows",
+      "summary": "Teachers cite stability in climate-variable classrooms as a driver, while traditional wood bows remain preferred for advanced solo work.",
+      "source": "Instrument Trade",
+      "publishedAt": "2026-03-11",
+      "tag": "Gear"
+    },
+    {
+      "id": "n5",
+      "headline": "Streaming premiere: new harp concerto reaches one million listens",
+      "summary": "The live-capture performance from last autumn’s festival debut continues to draw listeners outside traditional classical audiences.",
+      "source": "Score Daily",
+      "publishedAt": "2026-03-08",
+      "tag": "Premières"
+    },
+    {
+      "id": "n6",
+      "headline": "Union talks continue as regional orchestras plan summer outdoor seasons",
+      "summary": "Several mid-size ensembles confirmed park and amphitheater schedules while contract negotiations remain ongoing in two cities.",
+      "source": "Arts Labor Brief",
+      "publishedAt": "2026-03-05",
+      "tag": "Industry"
+    },
+    {
+      "id": "n7",
+      "headline": "Youth orchestra network launches free technique video library",
+      "summary": "Short clinician sessions covering shifts, bow distribution, and ensemble listening are rolling out weekly for member programs.",
+      "source": "Music Ed Today",
+      "publishedAt": "2026-03-01",
+      "tag": "Education"
+    },
+    {
+      "id": "n8",
+      "headline": "Historic viola by Gasparo da Salò to be exhibited on public tour",
+      "summary": "The instrument will appear in three museum stops with accompanying lectures on early Italian string making.",
+      "source": "Early Music Notes",
+      "publishedAt": "2026-02-25",
+      "tag": "History"
+    }
+  ],
+  "posts": [
+    {
+      "id": "p12",
+      "title": "Let the breath arrive before the vowel",
+      "body": "If the tone starts with a grab in the throat, the breath was late. Release a quiet stream of air, then let the vowel ride it so the onset is already spinning. Practice the first note of a phrase on a hum, then open to the vowel without adding force. The consonant can be crisp without stopping the air underneath it.",
+      "author": "Lena Cho",
+      "instrument": "voice",
+      "category": "technique",
+      "createdAt": "2026-03-24",
+      "likes": 29
+    },
+    {
+      "id": "p11",
+      "title": "Clear the pedal after the harmony, not on it",
+      "body": "A change that lands exactly on the beat often smears the old chord into the new one. Play the new harmony, then lift and reset the damper pedal a fraction later so the fresh attack rings clean. Practice the feet alone while singing the bass line. If the left hand is already clear, the pedal only has to connect the sound, not hide a gap.",
+      "author": "Naomi Berg",
+      "instrument": "piano",
+      "category": "technique",
+      "createdAt": "2026-03-22",
+      "likes": 36
+    },
+    {
+      "id": "p1",
+      "title": "Softening the left-hand base knuckle",
+      "body": "If your vibrato stalls in the upper positions, check whether the base knuckle is locking. Keep a soft hinge while the fingertip stays intentional—think of the hand as a flexible bridge, not a clamp. Practice slow shifts on open-string drones so you can feel the release without rushing the pitch.",
+      "author": "Maya Chen",
+      "instrument": "violin",
+      "category": "technique",
+      "createdAt": "2026-03-18",
+      "likes": 42
+    },
+    {
+      "id": "p2",
+      "title": "Building a first-year viola solo stack",
+      "body": "Start with Telemann Fantasia No. 1 for line and breath, add Hoffmeister Concerto first movement for classical phrasing, then Bloch Suite Hébraïque movements selectively for color. Avoid stacking three Romantic showpieces back-to-back—your left hand needs contrast as much as your ears do.",
+      "author": "Jordan Ellis",
+      "instrument": "viola",
+      "category": "repertoire",
+      "createdAt": "2026-03-12",
+      "likes": 31
+    },
+    {
+      "id": "p3",
+      "title": "Thumb position without panic",
+      "body": "Mark the harmonic nodes lightly with a soft pencil on the side of the fingerboard for one week only. Use them as landmarks, then erase. The goal is a mental map, not a permanent cheat sheet. Pair each new thumb position with a simple scale fragment you already own in lower positions.",
+      "author": "Sofia Álvarez",
+      "instrument": "cello",
+      "category": "tips",
+      "createdAt": "2026-03-08",
+      "likes": 57
+    },
+    {
+      "id": "p4",
+      "title": "German vs. French bow: choosing for orchestral work",
+      "body": "Neither is universally better. If your section leans French and you prefer German, prioritize matching stroke length and contact point over ideology. Record yourself on the same excerpt with both grips if you own both bows—you'll hear which one sits in the section texture faster.",
+      "author": "Marcus Webb",
+      "instrument": "bass",
+      "category": "advice",
+      "createdAt": "2026-03-02",
+      "likes": 28
+    },
+    {
+      "id": "p5",
+      "title": "Right-hand rest strokes that still sing",
+      "body": "Planting too hard kills resonance. Aim for a decisive contact that immediately yields into the string's bounce. Practice apoyando on open strings with a metronome at 60, listening for a round attack rather than a thud. Tone first, speed later.",
+      "author": "Priya Nair",
+      "instrument": "guitar",
+      "category": "technique",
+      "createdAt": "2026-02-26",
+      "likes": 39
+    },
+    {
+      "id": "p6",
+      "title": "Pedal maps for audition excerpts",
+      "body": "Write pedal changes above the staff in a second color, and mark silent resets with a tiny diamond. Rehearse the feet alone while humming the melody. If your hands know the notes but your pedals hesitate, the panel hears that hesitation as musical insecurity.",
+      "author": "Elena Voss",
+      "instrument": "harp",
+      "category": "tips",
+      "createdAt": "2026-02-21",
+      "likes": 24
+    },
+    {
+      "id": "p7",
+      "title": "When to retire a warhorse from your list",
+      "body": "If you've played Bruch or Haydn for three audition cycles with no progress, it may not be the piece—it may be that the panel already has a strong mental model of your version. Rotate in something you can own interpretively, even if it's slightly less familiar to committees.",
+      "author": "Daniel Okoye",
+      "instrument": "violin",
+      "category": "advice",
+      "createdAt": "2026-02-14",
+      "likes": 63
+    },
+    {
+      "id": "p8",
+      "title": "Bach Suite No. 3 — Courante practice plan",
+      "body": "Isolate string crossings for two days before worrying about tempo. Then add harmonic rhythm: feel the dance in two-bar groupings. Only after that restore ornamentation. Many players reverse this order and wonder why the Courante never settles.",
+      "author": "Hannah Park",
+      "instrument": "cello",
+      "category": "repertoire",
+      "createdAt": "2026-02-09",
+      "likes": 48
+    },
+    {
+      "id": "p9",
+      "title": "Quiet practice that still builds sound",
+      "body": "Mute practice is useful, but don't live there. Alternate 10 minutes muted technical work with 5 minutes unmuted long tones. Your ear needs the real acoustic feedback loop or your contact point drifts when you return to the hall.",
+      "author": "Chris Lang",
+      "instrument": "viola",
+      "category": "tips",
+      "createdAt": "2026-02-03",
+      "likes": 35
+    },
+    {
+      "id": "p10",
+      "title": "Walking bass that stays in the pocket",
+      "body": "Record with a soft click on 2 and 4 only. If your notes rush the click, shorten your left-hand preparation rather than forcing the pluck. Consistency of interval shape matters more than volume when you're locking with drums.",
+      "author": "Avery Brooks",
+      "instrument": "bass",
+      "category": "technique",
+      "createdAt": "2026-01-28",
+      "likes": 44
+    }
+  ],
+  "copy": {
+    "share.body": "Share your advice! your words are greatly appreciated.",
+    "support.body": "Your donations help us keep this website running. all donations are greatly appreciated.",
+    "join.lede": "Your name is how other players will know a note came from you.",
+    "level.open-strings.skill": ".",
+    "level.open-strings.l1.heading": "String Instruments",
+    "course.cello.tagline": "Basic Introduction to the Cello"
+  }
+}

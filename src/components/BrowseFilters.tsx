@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { instruments } from "@/data/instruments";
 import { categoryLabels } from "@/data/posts";
 import type { InstrumentId, PostCategory } from "@/data/types";
 import { PostFeed } from "@/components/PostFeed";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 type Props = {
   instrument?: string;
@@ -13,9 +13,10 @@ type Props = {
 };
 
 export function BrowseFilters({ instrument, category }: Props) {
+  const { site } = useSiteContent();
   const activeInstrument = useMemo(
-    () => instruments.find((item) => item.id === instrument)?.id,
-    [instrument],
+    () => site.instruments.find((item) => item.id === instrument)?.id,
+    [instrument, site.instruments],
   );
   const activeCategory = useMemo(() => {
     if (!category) return undefined;
@@ -45,7 +46,7 @@ export function BrowseFilters({ instrument, category }: Props) {
           >
             All
           </Link>
-          {instruments.map((item) => (
+          {site.instruments.map((item) => (
             <Link
               key={item.id}
               href={hrefFor(item.id, activeCategory)}

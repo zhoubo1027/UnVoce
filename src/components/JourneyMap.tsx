@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Editable } from "@/components/Editable";
 import { levels } from "@/data/journey";
 import { bestScore, clearedCount, isPassed, isUnlocked } from "@/lib/journey-progress";
 import { useJourneyProgress } from "@/components/useJourneyProgress";
@@ -38,12 +39,12 @@ export function JourneyMap() {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-display text-3xl text-mist">{level.title}</h2>
+                <Editable as="h2" id={`level.${level.slug}.title`} className="font-display text-3xl text-mist" text={level.title} />
                 <span className="text-xs uppercase tracking-[0.16em] text-mist-dim">
                   {passed ? `${score}%` : unlocked ? "Open" : "Locked"}
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-mist-dim">{level.skill}</p>
+              <Editable as="p" multiline id={`level.${level.slug}.skill`} className="mt-2 text-sm leading-relaxed text-mist-dim" text={level.skill} />
             </>
           );
 

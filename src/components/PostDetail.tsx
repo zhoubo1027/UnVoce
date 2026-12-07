@@ -2,30 +2,25 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getInstrument } from "@/data/instruments";
-import { categoryLabels, seedPosts } from "@/data/posts";
+import { EditableText } from "@/components/EditableText";
+import { useSiteContent } from "@/components/SiteContentProvider";
+import { categoryLabels } from "@/data/posts";
 import type { CommunityPost } from "@/data/types";
 import { loadLocalPosts } from "@/lib/storage";
 
 export function PostDetail({ id }: { id: string }) {
-  const [post, setPost] = useState<CommunityPost | null>(
-    () => seedPosts.find((item) => item.id === id) ?? null,
-  );
-  const [ready, setReady] = useState(() => Boolean(seedPosts.find((item) => item.id === id)));
+  const { site, updatePost } = useSiteContent();
+  const [local, setLocal] = useState<CommunityPost[]>([]);
+  const [checkedLocal, setCheckedLocal] = useState(false);
 
   useEffect(() => {
-    const fromSeed = seedPosts.find((item) => item.id === id);
-    if (fromSeed) {
-      setPost(fromSeed);
-      setReady(true);
-      return;
-    }
-    const fromLocal = loadLocalPosts().find((item) => item.id === id) ?? null;
-    setPost(fromLocal);
-    setReady(true);
+    setLocal(loadLocalPosts());
+    setCheckedLocal(true);
   }, [id]);
 
-  if (!ready) {
+  const post = site.posts.find((item) => item.id === id) ?? local.find((item) => item.id === id) ?? null;
+
+  if (!post && !checkedLocal) {
     return <p className="text-mist-dim">Loading…</p>;
   }
 
@@ -40,7 +35,7 @@ export function PostDetail({ id }: { id: string }) {
     );
   }
 
-  const instrument = getInstrument(post.instrument);
+  const instrument = site.instruments.find((item) => item.id === post.instrument);
 
   return (
     <article className="fade-up max-w-3xl">
@@ -59,15 +54,27 @@ export function PostDetail({ id }: { id: string }) {
           })}
         </time>
       </div>
-      <h1 className="font-display text-4xl leading-tight text-mist md:text-5xl">{post.title}</h1>
+      <EditableText
+        as="h1"
+        className="font-display text-4xl leading-tight text-mist md:text-5xl"
+        value={post.title}
+        onSave={(title) => updatePost(post.id, { title })}
+      />
       <p className="mt-4 text-sm text-mist-dim">
-        Shared by <span className="text-mist">{post.author}</span>
+        Shared by{" "}
+        <EditableText
+          className="text-mist"
+          value={post.author}
+          onSave={(author) => updatePost(post.id, { author })}
+        />
       </p>
-      <div className="mt-8 space-y-5 text-lg leading-relaxed text-mist/90">
-        {post.body.split("\n").map((paragraph) => (
-          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-        ))}
-      </div>
+      <EditableText
+        as="div"
+        multiline
+        className="mt-8 max-w-3xl whitespace-pre-wrap text-lg leading-relaxed text-mist/90"
+        value={post.body}
+        onSave={(body) => updatePost(post.id, { body })}
+      />
       <p className="mt-10 text-sm text-mist-dim">{post.likes} appreciations from the community</p>
     </article>
   );
